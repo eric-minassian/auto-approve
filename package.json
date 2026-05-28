@@ -1,0 +1,22 @@
+{
+  "name": "auto-approve",
+  "version": "0.1.0",
+  "description": "Auto-approve hook for Claude Code on Bedrock — replicates Anthropic's auto mode using a Haiku 4.5 safety classifier",
+  "type": "module",
+  "bin": {
+    "auto-approve": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "bun build src/cli.ts --target=bun --outfile=dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "hook": "bun run src/cli.ts hook",
+    "install:claude": "bun run src/cli.ts install"
+  },
+  "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^0.24.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.6.0"
+  }
+}
